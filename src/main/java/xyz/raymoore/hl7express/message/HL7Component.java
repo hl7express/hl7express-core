@@ -10,12 +10,12 @@ import java.util.*;
  * Holds a component's subcomponent values and provides typed conversions.
  */
 public class HL7Component implements HL7Serializable {
+    private final HL7Encoding encoding;
 
     /**
      * The subcomponent values of an HL7 component, usually a single value.
      */
     private final List<HL7Subcomponent> subcomponents = new ArrayList<>(1);
-    private final HL7Encoding encoding;
 
     public HL7Component() {
         this(HL7Encoding.DEFAULT);
@@ -144,6 +144,11 @@ public class HL7Component implements HL7Serializable {
             c.getSubcomponents().add(s);
         }
         return c;
+    }
+
+    @Override
+    public String toString() {
+        return serialize();
     }
 
     @Override

@@ -7,8 +7,8 @@ import java.time.*;
 import java.util.*;
 
 public class HL7Field implements HL7Serializable {
-    private final TreeMap<Integer, HL7Component> components = new TreeMap<>();
     private final HL7Encoding encoding;
+    private final TreeMap<Integer, HL7Component> components = new TreeMap<>();
 
     public HL7Field() {
         this(HL7Encoding.DEFAULT);
@@ -171,6 +171,11 @@ public class HL7Field implements HL7Serializable {
             f.components.put(component, HL7Component.deserialize(value, encoding));
         }
         return f;
+    }
+
+    @Override
+    public String toString() {
+        return serialize();
     }
 
     @Override

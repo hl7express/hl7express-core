@@ -25,6 +25,11 @@ public class HL7Subcomponent {
         this.value = value;
     }
 
+    @Override
+    public String toString() {
+        return Objects.toString(value, "");
+    }
+
     public Integer toInteger() {
         return value == null ? null : Integer.parseInt(value);
     }

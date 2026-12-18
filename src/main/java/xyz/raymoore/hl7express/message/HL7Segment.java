@@ -7,9 +7,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class HL7Segment implements HL7Serializable {
+    private final HL7Encoding encoding;
     private final String code;
     private final TreeMap<Integer, List<HL7Field>> fields = new TreeMap<>();
-    private final HL7Encoding encoding;
 
     // ---
 
@@ -93,6 +93,11 @@ public class HL7Segment implements HL7Serializable {
         }
 
         return segment;
+    }
+
+    @Override
+    public String toString() {
+        return serialize();
     }
 
     @Override

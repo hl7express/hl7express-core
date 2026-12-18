@@ -6,8 +6,8 @@ import java.util.*;
 import java.util.function.Consumer;
 
 public class HL7Message implements HL7Serializable {
-    private final List<HL7Segment> segments = new ArrayList<>();
     private final HL7Encoding encoding;
+    private final List<HL7Segment> segments = new ArrayList<>();
 
     public HL7Message() {
         this(HL7Encoding.DEFAULT);
@@ -85,6 +85,11 @@ public class HL7Message implements HL7Serializable {
             message.segments.add(HL7Segment.deserialize(value, encoding));
         }
         return message;
+    }
+
+    @Override
+    public String toString() {
+        return serialize();
     }
 
     @Override
