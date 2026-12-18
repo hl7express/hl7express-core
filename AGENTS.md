@@ -1,5 +1,14 @@
 # AGENTS.md
 
+## Unit Testing
+
+- Use JUnit Jupiter, a de facto Java standard, for broad compatibility
+  with Java libraries and tools.
+- Prefix all parameterized test method names with `test` (e.g., `testRoundTrip`).
+- For reproducible builds, pin JUnit Jupiter and Maven Surefire to
+  exact versions in `pom.xml`. Choose the latest compatible stable
+  releases when upgrading.
+
 ## Commit Behavior
 
 - Only create commits when explicitly requested by the user.
