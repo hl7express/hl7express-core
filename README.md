@@ -26,9 +26,9 @@ AIP|2||1000000002^PATEL^NINA^^^^^^CMS^^^^NPI|Anesthesiologist
 Field, component, and subcomponent positions start at 1. Pass multiple `HL7Field` values to create repetitions, using `null` for an empty repetition.
 
 ```java
-import xyz.raymoore.hl7express.HL7Message;
-import xyz.raymoore.hl7express.message.HL7Field;
-import xyz.raymoore.hl7express.message.HL7Segment;
+import io.github.hl7express.HL7Message;
+import io.github.hl7express.message.HL7Field;
+import io.github.hl7express.message.HL7Segment;
 
 HL7Message message = HL7Message.builder()
         .segment(HL7Segment.builder("MSH")

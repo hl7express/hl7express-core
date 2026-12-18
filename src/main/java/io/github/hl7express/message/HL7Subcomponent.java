@@ -1,6 +1,6 @@
-package xyz.raymoore.hl7express.message;
+package io.github.hl7express.message;
 
-import xyz.raymoore.hl7express.HL7Format;
+import io.github.hl7express.HL7Format;
 
 import java.time.*;
 import java.time.format.DateTimeParseException;

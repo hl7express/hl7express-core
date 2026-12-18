@@ -1,7 +1,7 @@
-package xyz.raymoore.hl7express.message;
+package io.github.hl7express.message;
 
-import xyz.raymoore.hl7express.HL7Encoding;
-import xyz.raymoore.hl7express.HL7Serializable;
+import io.github.hl7express.HL7Encoding;
+import io.github.hl7express.HL7Serializable;
 
 import java.util.*;
 import java.util.stream.Collectors;

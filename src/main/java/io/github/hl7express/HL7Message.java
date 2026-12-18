@@ -1,6 +1,6 @@
-package xyz.raymoore.hl7express;
+package io.github.hl7express;
 
-import xyz.raymoore.hl7express.message.HL7Segment;
+import io.github.hl7express.message.HL7Segment;
 
 import java.util.*;
 import java.util.function.Consumer;

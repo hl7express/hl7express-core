@@ -1,4 +1,4 @@
-package xyz.raymoore.hl7express;
+package io.github.hl7express;
 
 /**
  * Defines serialization to HL7 text.

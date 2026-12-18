@@ -1,4 +1,4 @@
-package xyz.raymoore.hl7express;
+package io.github.hl7express;
 
 import java.util.regex.Pattern;
 
