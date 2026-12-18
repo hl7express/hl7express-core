@@ -1,10 +1,12 @@
-# HL7 Express
+# HL7 Express Core
+
+HL7 Express Core is a Java 17 library for building, parsing, transforming, and serializing HL7 v2 messages. Its Maven coordinates are `io.github.hl7express:hl7express-core`.
 
 ## Introduction
 
 HL7 v2 is a “non-standard standard.” It defines segments, fields, and data types, but real interfaces often bend those rules. A sender may put a coded-with-exceptions value with subcomponents in a field whose declared type has no subcomponents.
 
-HL7 Express treats a message as a tree of segments, fields, repetitions, components, and subcomponents. Delimiters mark the structure, and escapes let those same characters appear in values. Validation is deliberately lightweight so you can work with the messages your interfaces actually send and build segments with locally defined codes.
+HL7 Express Core treats a message as a tree of segments, fields, repetitions, components, and subcomponents. Delimiters mark the structure, and escapes let those same characters appear in values. Validation is deliberately lightweight so you can work with the messages your interfaces actually send and build segments with locally defined codes.
 
 The examples below use this [SIU S14 message](src/test/resources/messages/siu-s14-0001.hl7).
 

@@ -5,21 +5,21 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.hl7express</groupId>
-    <artifactId>hl7express</artifactId>
+    <artifactId>hl7express-core</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>HL7 Express</name>
-    <description>A Java library for working with HL7 messages.</description>
-    <url>https://github.com/hl7express/hl7express</url>
+    <name>HL7 Express Core</name>
+    <description>A Java library for building, parsing, transforming, and serializing HL7 v2 messages.</description>
+    <url>https://github.com/hl7express/hl7express-core</url>
 
     <scm>
-        <connection>scm:git:https://github.com/hl7express/hl7express.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/hl7express/hl7express.git</developerConnection>
-        <url>https://github.com/hl7express/hl7express</url>
+        <connection>scm:git:https://github.com/hl7express/hl7express-core.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/hl7express/hl7express-core.git</developerConnection>
+        <url>https://github.com/hl7express/hl7express-core</url>
     </scm>
 
     <issueManagement>
         <system>GitHub Issues</system>
-        <url>https://github.com/hl7express/hl7express/issues</url>
+        <url>https://github.com/hl7express/hl7express-core/issues</url>
     </issueManagement>
 
     <properties>
