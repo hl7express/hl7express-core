@@ -9,6 +9,26 @@
   exact versions in `pom.xml`. Choose the latest compatible stable
   releases when upgrading.
 
+## Linear Tickets
+
+- Check Linear for related issues before drafting a new ticket.
+- Draft backlog tickets for human review. Create or update issues
+  in Linear only when requested.
+- Use an imperative, sentence-case title and briefly explain why
+  the work matters.
+- Scope each ticket to one independently completable change. Include
+  verifiable acceptance criteria when useful.
+- Use the long-lived module project (HL7 Express Core for this
+  repository) and relevant existing labels.
+- Leave backlog tickets unassigned unless otherwise requested.
+- Assign accepted work to the responsible human when moving
+  it to Todo or In Progress.
+- Use Linear's native agent delegation when applicable.
+  Retain human ownership throughout the issue lifecycle.
+- Do not delegate work to an agent unless explicitly requested.
+- Link the GitHub commit for completed work. Estimates and formal
+  templates are optional.
+
 ## Commit Behavior
 
 - Only create commits when explicitly requested by the user.
