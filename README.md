@@ -87,6 +87,22 @@ Pass the raw message text to `deserialize` to rebuild the message tree.
 HL7Message parsed = HL7Message.deserialize(raw);
 ```
 
+## Reading MSH-1 and MSH-2
+
+MSH-1 and MSH-2 are encoding metadata. For both parsed and built messages, use
+`getEncoding()` on the message or segment to read them.
+
+```java
+char fieldSeparator = parsed.getEncoding().getFieldSeparator();
+String encodingCharacters = parsed.getEncoding().getEncodingCharacters();
+```
+
+Code that previously read these positions with `msh.getField(1)` or
+`msh.getField(2)` now receives `null`. Traversal skips both positions and
+keeps MSH-3 at field 3. Setting either position through a builder or
+`setField` throws `IllegalArgumentException`. To customize delimiters, pass
+an `HL7Encoding` to `HL7Message.builder(encoding)` or `serialize(encoding)`.
+
 ## Escaping and Unescaping
 
 `HL7Encoding` defines the separators and escape character. Give the builders literal values. Serialization escapes them, and `HL7Message.deserialize` reads the encoding from MSH-1 and MSH-2 and unescapes supported sequences as it parses.

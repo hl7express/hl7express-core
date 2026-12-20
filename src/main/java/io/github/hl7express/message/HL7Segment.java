@@ -26,11 +26,19 @@ public class HL7Segment implements HL7Serializable {
         return code;
     }
 
+    /**
+     * Returns the segment's default encoding, including MSH-1 and MSH-2.
+     */
+    public HL7Encoding getEncoding() {
+        return encoding;
+    }
+
     // ---
 
     /**
      * Returns a live, unmodifiable view of stored field numbers in ascending order.
      * Each field number appears once regardless of its repetition count.
+     * MSH-1 and MSH-2 are available through {@link #getEncoding()} only.
      */
     public SortedSet<Integer> getFieldNumbers() {
         return Collections.unmodifiableSortedSet(fields.navigableKeySet());
@@ -54,6 +62,9 @@ public class HL7Segment implements HL7Serializable {
     // ---
 
     public void setField(int field, HL7Field... repetitions) {
+        if (Code.MSH.equals(code) && (field == 1 || field == 2)) {
+            throw new IllegalArgumentException("Configure MSH-1 and MSH-2 through HL7Encoding");
+        }
         this.fields.put(field, Arrays.stream(repetitions)
                 .collect(Collectors.toCollection(ArrayList::new)));
     }
@@ -80,16 +91,9 @@ public class HL7Segment implements HL7Serializable {
         String[] values = encoding.getFieldSeparatorPattern().split(text, -1);
         HL7Segment segment = new HL7Segment(values[0], encoding);
 
-        int num = 0;
-        for (int i = 1; i < values.length; i++) {
-            num++;
-            // MSH-1 is the separator itself; the first split value is MSH-2.
-            if (Code.MSH.equals(segment.getCode()) && num == 1) {
-                segment.setField(1, HL7Field.builder(encoding).set(String.valueOf(encoding.getFieldSeparator())).build());
-                segment.setField(2, HL7Field.builder(encoding).set(values[i]).build());
-                num++;
-                continue;
-            }
+        // MSH-1 is the separator itself, so values[1] is MSH-2 and values[2] is MSH-3.
+        boolean msh = Code.MSH.equals(segment.getCode());
+        for (int i = msh ? 2 : 1; i < values.length; i++) {
             if (values[i].isEmpty()) {
                 continue;  // Do not insert empty fields into the tree
             }
@@ -97,7 +101,7 @@ public class HL7Segment implements HL7Serializable {
             List<HL7Field> repetitions = Arrays.stream(subvalues)
                     .map(value -> value.isEmpty() ? null : HL7Field.deserialize(value, encoding))
                     .collect(Collectors.toCollection(ArrayList::new));
-            segment.fields.put(num, repetitions);
+            segment.fields.put(msh ? i + 1 : i, repetitions);
         }
 
         return segment;

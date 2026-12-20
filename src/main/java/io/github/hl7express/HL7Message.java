@@ -17,6 +17,13 @@ public class HL7Message implements HL7Serializable {
         this.encoding = encoding;
     }
 
+    /**
+     * Returns the encoding used by default when serializing this message.
+     */
+    public HL7Encoding getEncoding() {
+        return encoding;
+    }
+
     public HL7Segment getSegment(String code) {
         for (HL7Segment segment : segments) {
             if (code.equals(segment.getCode())) {

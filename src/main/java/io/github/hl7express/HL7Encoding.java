@@ -118,6 +118,15 @@ public final class HL7Encoding {
         return fieldSeparator;
     }
 
+    /**
+     * Returns the four encoding characters in MSH-2 order.
+     */
+    public String getEncodingCharacters() {
+        return new String(new char[]{
+                componentSeparator, repetitionSeparator, escapeCharacter, subcomponentSeparator
+        });
+    }
+
     public char getComponentSeparator() {
         return componentSeparator;
     }
@@ -155,9 +164,6 @@ public final class HL7Encoding {
      */
     @Override
     public String toString() {
-        return new String(new char[]{
-                fieldSeparator, componentSeparator, repetitionSeparator,
-                escapeCharacter, subcomponentSeparator
-        });
+        return fieldSeparator + getEncodingCharacters();
     }
 }
