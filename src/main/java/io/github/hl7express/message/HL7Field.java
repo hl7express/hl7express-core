@@ -18,6 +18,13 @@ public class HL7Field implements HL7Serializable {
         this.encoding = encoding;
     }
 
+    /**
+     * Returns a live, unmodifiable view of stored component numbers in ascending order.
+     */
+    public SortedSet<Integer> getComponentNumbers() {
+        return Collections.unmodifiableSortedSet(components.navigableKeySet());
+    }
+
     public HL7Component getComponent(int component) {
         if (component < 1) {
             throw new IndexOutOfBoundsException("Component index must be greater than zero");

@@ -28,6 +28,14 @@ public class HL7Segment implements HL7Serializable {
 
     // ---
 
+    /**
+     * Returns a live, unmodifiable view of stored field numbers in ascending order.
+     * Each field number appears once regardless of its repetition count.
+     */
+    public SortedSet<Integer> getFieldNumbers() {
+        return Collections.unmodifiableSortedSet(fields.navigableKeySet());
+    }
+
     public HL7Field getField(int field) {
         if (field < 1) {
             throw new IndexOutOfBoundsException("Field index must be greater than zero");
